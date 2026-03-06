@@ -1,0 +1,2 @@
+# keep this file so the logs/ folder is tracked by git
+# actual .log files are gitignored
