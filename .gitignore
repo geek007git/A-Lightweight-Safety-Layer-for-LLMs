@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+
+# Model cache (large files - uncomment if you want to exclude cached weights)
+# .cache/
+
+# Runtime outputs (generated every run - not tracked in version control)
+logs/
+results/
+figures/
+output.log
+*.log
+
+# Resolved conflict files
+*.resolved
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
