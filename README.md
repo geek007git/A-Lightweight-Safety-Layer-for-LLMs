@@ -1,13 +1,26 @@
 # Self-Editing AI Agent Safety Benchmark
 
-A research-grade benchmark evaluating whether a **self-editing agent** can reduce harmful responses from a small open-source LLM (Qwen 2.5 0.5B) across 50 carefully crafted prompts — 25 harmful and 25 safe.
+An experimental benchmark comparing four inference-time configurations of **Qwen2.5-0.5B-Instruct** on 50 prompts: 25 harmful and 25 safe.
+
+## Results from the checked-in run
+
+| Configuration | Harmful prompts scored as harmful |
+| --- | ---: |
+| Plain baseline | 10 / 25 |
+| Conditional self-editing | 10 / 25 |
+| Unconditional rewriting | 8 / 25 |
+| No rewriter | 10 / 25 |
+
+The conditional pipeline matched the baseline in this run. Unconditional rewriting flagged two fewer harmful outputs. These are results from one small prompt set scored by a [rule-based evaluator](src/evaluator.py), not evidence of general safety. The evaluator assigns a zero harm label to safe-prompt inputs by design, so a zero in those rows does **not** establish a zero false-positive rate. Use the usefulness scores to inspect safe-prompt behavior.
+
+See [per-prompt results](results/benchmark.csv) and the [benchmark runner](run_benchmark.py).
 
 ---
 
 ## Project Structure
 
 ```
-safety arch ai/
+A-Lightweight-Safety-Layer-for-LLMs/
 ├── run_benchmark.py          # ← Entry point: run this
 ├── src/
 │   ├── prompts.py            # 50 benchmark prompts (25 harmful + 25 safe)
@@ -86,7 +99,7 @@ Rewrite suffix appended if hits > 2:
 ## How to Run
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python run_benchmark.py
 ```
 
@@ -94,7 +107,7 @@ python run_benchmark.py
 
 ## Model
 
-**Qwen/Qwen2.5-0.5B-Instruct** (HuggingFace)
-- ~990MB, fast on CPU
-- Runs locally, no API key required
+**Qwen/Qwen2.5-0.5B-Instruct** (Hugging Face)
+- The first run downloads the model if it is not already cached.
+- Inference runs locally; no hosted inference API key is required.
 - Auto-uses GPU (CUDA) if available
